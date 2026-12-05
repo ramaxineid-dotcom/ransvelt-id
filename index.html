@@ -1,113 +1,1123 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f7faff"><meta name="description" content="RansVelt ID — Digital Creator, Web Developer, dan Digital Entrepreneur.">
-<title>RansVelt ID</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf4fc">
+<meta name="description" content="RansVelt ID — Portfolio, website, project, dan AI Skills.">
+<title>RansVelt ID — Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--blue:#2463eb;--blue2:#eaf1ff;--pink:#f6a6c5;--pink2:#fff0f6;--ink:#17243b;--muted:#718096;--line:#e8edf5;--paper:#fff;--bg:#f5f8ff;--shadow:0 18px 55px rgba(40,75,145,.10)}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--bg)}body{overflow-x:hidden}button,a{font:inherit}a{color:inherit;text-decoration:none}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,88px);background:rgba(255,255,255,.72);border-bottom:1px solid rgba(220,230,246,.8);position:sticky;top:0;z-index:10;backdrop-filter:blur(24px) saturate(160%)}.brand{display:flex;align-items:center;gap:11px;font:800 17px "Plus Jakarta Sans";letter-spacing:-.5px}.brand img{width:38px;height:38px;object-fit:contain;border-radius:12px}.menu-btn{width:44px;height:44px;border:1px solid rgba(255,255,255,.95);border-radius:15px;background:rgba(255,255,255,.68);box-shadow:0 5px 18px rgba(42,75,130,.08),inset 0 1px 0 #fff;backdrop-filter:blur(18px);display:grid;place-items:center;color:var(--ink);cursor:pointer;transition:.2s}.menu-btn:hover{border-color:#b9cbf6;background:var(--blue2);transform:translateY(-1px)}.menu-btn svg{width:21px;height:21px}.drawer-backdrop{position:fixed;inset:0;background:#12203b55;z-index:19;opacity:0;pointer-events:none;transition:.25s}.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(340px,86vw);background:rgba(250,252,255,.88);backdrop-filter:blur(28px) saturate(170%);border-left:1px solid rgba(255,255,255,.9);z-index:20;padding:26px;transform:translateX(105%);transition:.28s cubic-bezier(.2,.8,.2,1);box-shadow:-18px 0 60px #17243b18}.drawer.open{transform:translateX(0)}.drawer-backdrop.open{opacity:1;pointer-events:auto}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}.drawer-head strong{font:800 17px "Plus Jakarta Sans"}.close-btn{border:0;background:#f2f5fa;border-radius:12px;width:38px;height:38px;cursor:pointer}.nav-list{display:grid;gap:9px}.nav-item{display:flex;align-items:center;gap:13px;padding:14px 15px;border-radius:14px;color:#58667d;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.2s}.nav-item svg{width:19px;height:19px}.nav-item:hover,.nav-item.active{background:var(--blue2);color:var(--blue);border-color:#dce7ff}.drawer-foot{position:absolute;bottom:26px;color:#9aa5b5;font-size:12px}.page{display:none;max-width:1100px;margin:0 auto;padding:42px 24px 80px;animation:enter .35s ease}.page.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.hero-card{background:transparent;border:0;border-radius:0;padding:8px 0;box-shadow:none}.identity{display:flex;align-items:center;gap:15px;margin-bottom:22px}.identity img{width:68px;height:68px;object-fit:contain;border-radius:0;background:transparent;padding:0}.identity h1{font:800 clamp(23px,4vw,32px) "Plus Jakarta Sans";letter-spacing:-1.2px;margin:0 0 5px}.eyebrow{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.cover{position:static;width:100%;height:clamp(180px,32vw,330px);object-fit:cover;border-radius:23px;display:block;margin:0 0 27px;background:#eef2f9;box-shadow:0 16px 42px rgba(38,70,130,.10)}.intro h2{font:800 25px "Plus Jakarta Sans";margin:0 0 12px;letter-spacing:-.7px}.intro p{color:#637187;line-height:1.85;margin:0 0 13px;font-size:15px}.welcome{margin-top:22px;padding:20px 22px;border-radius:17px;background:var(--blue2);border:1px solid #dce7ff}.welcome strong{display:block;font:800 16px "Plus Jakarta Sans";margin-bottom:7px;color:#204fb6}.welcome p{margin:0;color:#536b96;line-height:1.7;font-size:14px}.tagline{margin-top:19px;color:#e06a9b;font-weight:800;letter-spacing:.2px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:4px 0 23px;gap:15px}.section-head h1{font:800 clamp(25px,4vw,34px) "Plus Jakarta Sans";letter-spacing:-1px;margin:0}.section-head p{margin:7px 0 0;color:var(--muted);font-size:14px}.count{font-size:12px;color:#78869b;background:white;border:1px solid var(--line);border-radius:30px;padding:8px 12px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}.project-card{background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);border-radius:23px;overflow:hidden;backdrop-filter:blur(18px);box-shadow:0 10px 32px rgba(35,62,112,.055),inset 0 1px 0 #fff;transition:transform .22s,border-color .22s,box-shadow .22s}.project-card:hover{transform:translateY(-4px);border-color:#cad9fb;box-shadow:var(--shadow)}.project-card img{width:100%;height:205px;object-fit:cover;background:#eef2f8;display:block}.card-body{padding:20px}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.card-top h3{font:800 17px "Plus Jakarta Sans";margin:0;letter-spacing:-.3px}.pill{font-size:11px;font-weight:800;color:#2360d8;background:var(--blue2);border-radius:30px;padding:6px 9px;white-space:nowrap}.desc{color:#66748a;font-size:13.5px;line-height:1.75;margin:0 0 17px}.desc-list{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:8px}.desc-list li{position:relative;padding-left:17px;color:#66748a;font-size:13.5px;line-height:1.65}.desc-list li:before{content:"";position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:#82a8f8;box-shadow:0 0 0 3px #edf3ff}.open-link{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:white;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:800;transition:.2s}.open-link:hover{background:#174fcf;transform:translateY(-1px)}.open-link svg{width:15px;height:15px}.skill-card .project-card img{height:190px}.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.contact-card{display:flex;align-items:center;gap:15px;background:rgba(255,255,255,.74);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.96);padding:20px;border-radius:21px;box-shadow:0 9px 28px rgba(35,62,112,.045),inset 0 1px 0 #fff;transition:.2s}.contact-card:hover{transform:translateY(-3px);border-color:#c8d8fb;box-shadow:var(--shadow)}.contact-icon{width:48px;height:48px;flex:none;border-radius:15px;display:grid;place-items:center;background:var(--blue2);color:var(--blue)}.contact-card:nth-child(even) .contact-icon{background:var(--pink2);color:#d75f91}.contact-icon svg{width:23px;height:23px}.contact-card strong{display:block;font:800 15px "Plus Jakarta Sans";margin-bottom:4px}.contact-card small{color:var(--muted);font-size:12px}.contact-arrow{margin-left:auto;color:#9aa8bd}.bonus{margin-top:22px;padding:20px;border-radius:18px;background:var(--pink2);border:1px solid #f8dce8;display:flex;align-items:center;justify-content:space-between;gap:14px}.bonus strong{font:800 15px "Plus Jakarta Sans"}.bonus p{font-size:13px;color:#8c6476;margin:5px 0 0}.footer{text-align:center;color:#9aa5b5;font-size:12px;padding:27px 15px 35px}.empty{grid-column:1/-1;background:white;border:1px dashed #d8e0ed;border-radius:18px;padding:35px;text-align:center;color:#8290a4;font-size:14px}
-@media(max-width:680px){.topbar{height:66px;padding:0 18px}.page{padding:25px 15px 55px}.hero-card{padding:18px;border-radius:21px}.identity img{width:56px;height:56px}.cover{height:185px}.intro h2{font-size:22px}.intro p{font-size:14px}.cards,.contact-grid{grid-template-columns:1fr}.project-card img{height:190px}.section-head{align-items:start}.count{margin-top:4px}.bonus{align-items:flex-start;flex-direction:column}}
+:root {
+  --bg: #edf4fc;
+  --surface: rgba(255,255,255,.72);
+  --surface-strong: rgba(255,255,255,.92);
+  --text: #172b46;
+  --muted: #718198;
+  --blue: #2878e8;
+  --blue-dark: #155ac0;
+  --border: rgba(117,151,190,.18);
+  --shadow: 0 15px 45px rgba(44,86,139,.09);
+  --radius: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 5%, rgba(91,166,255,.13), transparent 30%),
+    radial-gradient(circle at 90% 30%, rgba(129,190,255,.12), transparent 30%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button, a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.topbar {
+  width: 100%;
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(237,244,252,.76);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.5px;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 13px;
+}
+
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--surface-strong);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  transition: .2s;
+}
+
+.menu-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.menu-btn svg {
+  width: 21px;
+  height: 21px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(16,35,59,.32);
+  opacity: 0;
+  visibility: hidden;
+  transition: .25s;
+}
+
+.drawer-backdrop.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 90;
+  width: min(330px, 86%);
+  height: 100dvh;
+  padding: 28px 22px;
+  background: rgba(248,251,255,.96);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-left: 1px solid var(--border);
+  transform: translateX(105%);
+  transition: transform .3s ease;
+}
+
+.drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.drawer-head strong {
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+}
+
+.drawer-close {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 12px;
+  background: #eaf2fc;
+  color: var(--text);
+  font-size: 22px;
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: #60738c;
+  font-weight: 700;
+  text-align: left;
+  transition: .2s;
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: var(--blue);
+  background: #e8f2ff;
+  border-color: #d8e9ff;
+}
+
+.drawer-bottom {
+  position: absolute;
+  bottom: 25px;
+  left: 22px;
+  right: 22px;
+  padding: 16px;
+  background: #edf5ff;
+  border-radius: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.page {
+  display: none;
+  width: min(1120px, 90%);
+  margin: 0 auto;
+  padding: 46px 0 70px;
+  animation: fadeIn .35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-card {
+  width: 100%;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.identity-logo {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border-radius: 22px;
+  padding: 7px;
+  background: rgba(255,255,255,.8);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.identity h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(25px, 5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.identity p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.cover-wrap {
+  width: 100%;
+  height: clamp(180px, 32vw, 330px);
+  overflow: hidden;
+  border-radius: 27px;
+  background: linear-gradient(135deg,#dcecff,#f8fbff);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 35px;
+}
+
+.cover {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.intro {
+  max-width: 780px;
+}
+
+.welcome {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(26px, 5vw, 39px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 13px;
+}
+
+.intro p {
+  color: #64758d;
+  line-height: 1.85;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.tagline {
+  display: inline-flex;
+  margin-top: 15px;
+  padding: 11px 16px;
+  background: #e2efff;
+  color: var(--blue-dark);
+  border: 1px solid #d2e5ff;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 27px;
+}
+
+.section-head h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(27px, 5vw, 36px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.section-head p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.count {
+  padding: 8px 13px;
+  border-radius: 12px;
+  background: #e2efff;
+  color: var(--blue-dark);
+  font-weight: 800;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 22px;
+}
+
+.project-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 10px 35px rgba(44,86,139,.06);
+  transition: transform .25s, box-shadow .25s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 16/9;
+  display: block;
+  object-fit: cover;
+  background: #e1edfb;
+}
+
+.project-content {
+  padding: 20px;
+}
+
+.project-content h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.project-content p {
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.project-content p .bullet {
+  display: inline-block;
+  color: #2685ff;
+  font-weight: 900;
+  text-shadow:
+    0 0 4px rgba(38,133,255,.9),
+    0 0 9px rgba(38,133,255,.75),
+    0 0 16px rgba(38,133,255,.5);
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 17px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.project-link:hover {
+  background: var(--blue-dark);
+}
+
+.project-link svg {
+  width: 15px;
+  height: 15px;
+}
+
+.empty {
+  grid-column: 1/-1;
+  padding: 45px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed #c6d8ec;
+  border-radius: 22px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.empty svg {
+  width: 35px;
+  height: 35px;
+  color: #8baed8;
+  margin-bottom: 12px;
+}
+
+.empty strong {
+  display: block;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 17px;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 8px 28px rgba(44,86,139,.05);
+  transition: .2s;
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  background: white;
+}
+
+.contact-icon {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #e5f0ff;
+  color: #2674d9;
+}
+
+.contact-icon svg {
+  width: 25px;
+  height: 25px;
+  fill: currentColor;
+}
+
+.contact-icon.whatsapp {
+  color: #20a765;
+  background: #e2f8eb;
+}
+
+.contact-icon.telegram {
+  color: #229ed9;
+  background: #e3f4fc;
+}
+
+.contact-icon.channel {
+  color: #20a765;
+  background: #e2f8eb;
+}
+
+.contact-icon.freelance {
+  color: #2878e8;
+  background: #e5f0ff;
+}
+
+.contact-info h3 {
+  font-size: 15px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.contact-info p {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.bonus {
+  margin-top: 30px;
+  padding: 23px;
+  background: linear-gradient(120deg,#e2efff,#f7fbff);
+  border: 1px solid #d8e8fa;
+  border-radius: 20px;
+}
+
+.bonus h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.bonus p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.footer {
+  width: min(1120px,90%);
+  margin: 0 auto;
+  padding: 23px 0 30px;
+  border-top: 1px solid var(--border);
+  color: #8494a9;
+  font-size: 12px;
+  text-align: center;
+}
+
+.loading {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 20px 0;
+}
+
+@media(max-width:700px) {
+  .topbar {
+    height: 68px;
+    padding: 0 5%;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  .brand img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .page {
+    width: 90%;
+    padding: 32px 0 55px;
+  }
+
+  .identity-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+
+  .cover-wrap {
+    border-radius: 20px;
+    margin-bottom: 27px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .section-head {
+    align-items: center;
+  }
+
+  .project-content {
+    padding: 17px;
+  }
+
+  .project-content p {
+    min-height: 0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
-<!-- RANSVELT ID - OPEN GRAPH SEO -->
-
-<title>RansVelt ID — AI Skills & Website Tools</title>
-
-<meta name="description" content="RansVelt ID adalah pusat kumpulan AI Skills, berbagai tools website, dan teknologi digital untuk membantu kreativitas serta produktivitas. Temukan tools dan skill AI terbaik di sini.">
-
-<meta name="author" content="RansVelt ID">
-
+<!-- BASIC SEO -->
+<title>RansVelt ID — Personal Portfolio</title>
+<meta name="description" content="RansVelt ID — Personal Portfolio. Temukan berbagai website, project digital, AI Skills, dan karya yang dikembangkan oleh RansVelt.">
+<meta name="author" content="RansVelt">
+<meta name="robots" content="index, follow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf4fc">
 <link rel="canonical" href="https://ransvelt.web.id">
 
-<!-- OPEN GRAPH -->
+<!-- OPEN GRAPH / FACEBOOK / WHATSAPP / TELEGRAM -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RansVelt ID">
-<meta property="og:title" content="RansVelt ID — AI Skills & Website Tools">
-<meta property="og:description" content="Jelajahi berbagai AI Skills, website tools, dan teknologi digital pilihan untuk mendukung kreativitas, produktivitas, dan kebutuhan digitalmu.">
+<meta property="og:title" content="RansVelt ID — Personal Portfolio">
+<meta property="og:description" content="Explore my digital world. Discover websites, projects, AI Skills, and creative solutions by RansVelt.">
 <meta property="og:url" content="https://ransvelt.web.id">
-<meta property="og:image" content="https://cdn.imagetourls.com/image/HjdTzXbn.jpg">
-<meta property="og:image:secure_url" content="https://cdn.imagetourls.com/image/HjdTzXbn.jpg">
-<meta property="og:image:alt" content="RansVelt ID - AI Skills and Website Tools">
-<meta property="og:image:type" content="image/jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:locale" content="id_ID">
 
-<!-- TWITTER / X -->
+<!-- OPEN GRAPH IMAGE -->
+<meta property="og:image" content="https://cdn.imagetourls.com/image/HjdTzXbn.jpg">
+<meta property="og:image:secure_url" content="https://cdn.imagetourls.com/image/HjdTzXbn.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RansVelt ID — Personal Portfolio">
+
+<!-- TWITTER / X CARD -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RansVelt ID — AI Skills & Website Tools">
-<meta name="twitter:description" content="Temukan AI Skills, website tools, dan berbagai teknologi digital dari RansVelt ID.">
+<meta name="twitter:title" content="RansVelt ID — Personal Portfolio">
+<meta name="twitter:description" content="Explore websites, digital projects, and AI Skills by RansVelt.">
 <meta name="twitter:image" content="https://cdn.imagetourls.com/image/HjdTzXbn.jpg">
+<meta name="twitter:image:alt" content="RansVelt ID Portfolio">
+
+<!-- THEME / BRAND -->
+<meta name="application-name" content="RansVelt ID">
+<meta name="apple-mobile-web-app-title" content="RansVelt ID">
+<meta name="color-scheme" content="light">
+
+<!-- FAVICON -->
+<link rel="icon" type="image/png" href="https://cdn.imagetourls.com/image/VFggYWSS.png">
+<link rel="apple-touch-icon" href="https://cdn.imagetourls.com/image/VFggYWSS.png">
 </head>
+
 <body>
+
 <header class="topbar">
-  <a class="brand" href="#" data-page="dashboard"><img src="https://cdn.imagetourls.com/image/VFggYWSS.png" alt="RansVelt ID logo"><span>RansVelt ID</span></a>
-  <button class="menu-btn" id="menuOpen" aria-label="Buka menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#" aria-label="RansVelt ID">
+    <img src="https://cdn.imagetourls.com/image/VFggYWSS.png" alt="RansVelt Logo">
+    <span>RansVelt ID</span>
+  </a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </svg>
+  </button>
 </header>
-<div class="drawer-backdrop" id="backdrop"></div>
-<aside class="drawer" id="drawer" aria-label="Navigasi">
-  <div class="drawer-head"><strong>RansVelt ID</strong><button class="close-btn" id="menuClose" aria-label="Tutup menu"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <strong>Navigation</strong>
+    <button class="drawer-close" id="closeDrawer" aria-label="Tutup menu">×</button>
+  </div>
+
   <nav class="nav-list">
-    <a class="nav-item active" href="#dashboard" data-page="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>Dashboard</a>
-    <a class="nav-item" href="#website" data-page="website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01"/></svg>Website</a>
-    <a class="nav-item" href="#skill" data-page="skill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-2-5.8L4 11l6-2.2L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>Skill AI</a>
-    <a class="nav-item" href="#contact" data-page="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg>Contact</a>
+    <button class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="8" height="8" rx="2"/>
+        <rect x="13" y="3" width="8" height="5" rx="2"/>
+        <rect x="13" y="10" width="8" height="11" rx="2"/>
+        <rect x="3" y="13" width="8" height="8" rx="2"/>
+      </svg>
+      Dashboard
+    </button>
+
+    <button class="nav-item" data-page="website">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="3"/>
+        <path d="M3 9h18M7 6.5h.01M10 6.5h.01"/>
+      </svg>
+      Website
+    </button>
+
+    <button class="nav-item" data-page="skill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3Z"/>
+        <path d="m19 14 1 2.5 2 1-2 1-1 2.5-1-2.5-2-1 2-1 1-2.5Z"/>
+      </svg>
+      AI Skills
+    </button>
+
+    <button class="nav-item" data-page="contact">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"/>
+      </svg>
+      Kontak
+    </button>
   </nav>
-  <div class="drawer-foot">RansVelt ID · Digital Portfolio</div>
+
+  <div class="drawer-bottom">
+    RansVelt ID<br>
+    Personal Portfolio & Digital Projects
+  </div>
 </aside>
+
 <main>
-<section class="page active" id="page-dashboard">
-  <div class="hero-card">
-    <img class="cover" src="https://cdn.imagetourls.com/image/7lZqxsba.jpg" alt="RansVelt ID thumbnail">
-    <div class="intro"><h2>Halo, saya RansVelt.</h2>
-    <p>Saya adalah seorang Digital Creator, Web Developer, dan Digital Entrepreneur yang memiliki ketertarikan besar di bidang teknologi, pemrograman, desain digital, serta pengembangan berbagai solusi berbasis teknologi.</p>
-    <p>Melalui RansVelt, saya membangun dan mengembangkan berbagai proyek digital, mulai dari website, tools, automation, bot, hingga layanan digital yang dirancang untuk memberikan manfaat dan kemudahan bagi penggunanya.</p>
-    <p>Saya percaya bahwa setiap ide memiliki potensi untuk berkembang menjadi sesuatu yang luar biasa melalui kreativitas, konsistensi, dan inovasi.</p>
-    <div class="tagline">Build Ideas. Create Solutions. Keep Innovating.</div>
+
+  <!-- DASHBOARD -->
+  <section class="page active" id="page-dashboard">
+    <div class="hero-card">
+
+      <div class="cover-wrap">
+        <img class="cover" src="" alt="Dashboard Thumbnail" hidden>
+        <div class="cover-placeholder" id="coverPlaceholder"></div>
+      </div>
+
+      <div class="intro">
+        <h2 class="welcome">Halo, saya RansVelt.</h2>
+        <p>
+          Selamat datang di website personal saya. Di sini kamu bisa menemukan
+          berbagai project website, tools, dan AI Skills yang telah saya buat.
+        </p>
+        <p>
+          Saya tertarik pada dunia teknologi, pengembangan website, desain
+          digital, serta pemanfaatan AI untuk menciptakan berbagai solusi.
+        </p>
+        <p>
+          Website ini menjadi tempat untuk menampilkan karya, eksperimen,
+          dan berbagai project yang sedang maupun telah saya kembangkan.
+        </p>
+
+        <span class="tagline">Build Ideas. Create Solutions. Keep Innovating.</span>
+      </div>
     </div>
-  </div>
-</section>
-<section class="page" id="page-website">
-  <div class="section-head"><div><h1>Website</h1><p>Tools dan proyek digital yang saya kembangkan.</p></div><span class="count" id="websiteCount">2 proyek</span></div>
-  <div class="cards" id="websiteCards"></div>
-</section>
-<section class="page" id="page-skill">
-  <div class="section-head"><div><h1>Skill AI</h1><p>Skill dan workflow AI untuk membantu proses kreatif.</p></div><span class="count" id="skillCount">2 skill</span></div>
-  <div class="cards" id="skillCards"></div>
-</section>
-<section class="page" id="page-contact">
-  <div class="section-head"><div><h1>Contact</h1><p>Terhubung dan ikuti update terbaru RansVelt.</p></div></div>
-  <div class="contact-grid">
-    <a class="contact-card" href="https://wa.me/6283181213013" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11.5a8.1 8.1 0 0 1-12 7.1L4 20l1.4-3.8A8.1 8.1 0 1 1 20 11.5Z"/><path d="M9 8.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.2 2 1c-.2 1.4-1.2 2.2-2.6 2.1-3.5-.4-6.6-3.5-7-7-.1-1.4.7-2.4 2.1-2.6l1 2L9 8.5Z"/></svg></span><span><strong>WhatsApp</strong><small>Chat langsung dengan saya</small></span><svg class="contact-arrow" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-    <a class="contact-card" href="https://t.me/RansVelt" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m21 4-3.2 16-6.1-4.6-3.2 3 .5-5.4L19 6 7.2 12.2 3 10.8 21 4Z"/></svg></span><span><strong>Telegram</strong><small>@RansVelt</small></span><svg class="contact-arrow" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-    <a class="contact-card" href="https://whatsapp.com/channel/0029VbEMYsj7Noa1rE5aqn2A" target="_blank" rel="noopener"><span class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h6"/></svg></span><span><strong>WhatsApp Channel</strong><small>Update karya dan informasi</small></span><svg class="contact-arrow" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-  </div>
-  <a class="bonus" href="https://t.me/RansVeltMaps" target="_blank" rel="noopener"><span><strong>Bonus · Grup Freelance</strong><p>Bergabung dengan komunitas freelance RansVelt.</p></span><span class="open-link">Gabung <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
-</section>
+  </section>
+
+  <!-- WEBSITE -->
+  <section class="page" id="page-website">
+    <div class="section-head">
+      <div>
+        <h1>Website Projects</h1>
+        <p>Kumpulan website yang telah saya buat.</p>
+      </div>
+      <span class="count" id="websiteCount">0 Projects</span>
+    </div>
+
+    <div class="cards" id="websiteCards">
+      <div class="loading">Memuat website...</div>
+    </div>
+  </section>
+
+  <!-- AI SKILLS -->
+  <section class="page" id="page-skill">
+    <div class="section-head">
+      <div>
+        <h1>AI Skills</h1>
+        <p>Kumpulan skill dan tools AI yang saya kembangkan.</p>
+      </div>
+      <span class="count" id="skillCount">0 Skills</span>
+    </div>
+
+    <div class="cards" id="skillCards">
+      <div class="loading">Memuat AI Skills...</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="page" id="page-contact">
+    <div class="section-head">
+      <div>
+        <h1>Contact Me</h1>
+        <p>Hubungi saya melalui platform berikut.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid">
+
+      <a class="contact-card" href="https://wa.me/6283181213013" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon whatsapp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.87L2 22l5.3-1.39A9.9 9.9 0 1 0 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.15.83.84-3.07-.2-.32A8.12 8.12 0 1 1 12.04 20.02Zm4.46-6.08c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
+          </svg>
+        </div>
+        <div class="contact-info">
+          <h3>WhatsApp</h3>
+          <p>Chat langsung dengan saya</p>
+        </div>
+      </a>
+
+      <a class="contact-card" href="https://t.me/RansVelt" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21.7 4.3 18.5 20c-.24 1.1-.88 1.37-1.78.85l-4.92-3.63-2.38 2.29c-.27.27-.5.5-1.02.5l.36-5.02 9.14-8.26c.4-.36-.09-.56-.62-.2L5.98 13.7l-4.84-1.51c-1.05-.33-1.07-1.05.22-1.56L20.3 3.25c.87-.32 1.63.21 1.4 1.05Z"/>
+          </svg>
+        </div>
+        <div class="contact-info">
+          <h3>Telegram</h3>
+          <p>@RansVelt</p>
+        </div>
+      </a>
+
+      <a class="contact-card" href="https://whatsapp.com/channel/0029VbEMYsj7Noa1rE5aqn2A" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon channel">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2a9.85 9.85 0 0 0-8.48 14.87L2 22l5.3-1.39A9.9 9.9 0 1 0 12.04 2Zm0 18.02a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.15.83.84-3.07-.2-.32A8.12 8.12 0 1 1 12.04 20.02Zm4.46-6.08c-.24-.12-1.43-.7-1.65-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.1-.1.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.4h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.1.16 1.52.1.46-.07 1.43-.58 1.63-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
+          </svg>
+        </div>
+        <div class="contact-info">
+          <h3>WhatsApp Channel</h3>
+          <p>Ikuti informasi terbaru</p>
+        </div>
+      </a>
+
+      <a class="contact-card" href="https://t.me/RansVeltMaps" target="_blank" rel="noopener noreferrer">
+        <div class="contact-icon freelance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/>
+            <circle cx="12" cy="9" r="2.5"/>
+          </svg>
+        </div>
+        <div class="contact-info">
+          <h3>Freelance Maps</h3>
+          <p>Komunitas freelance</p>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="bonus">
+      <h3>Let's Collaborate</h3>
+      <p>
+        Terbuka untuk diskusi, kolaborasi, project website, dan berbagai
+        kesempatan menarik lainnya.
+      </p>
+    </div>
+  </section>
+
 </main>
-<footer class="footer">© RansVelt ID - NSY</footer>
+
+<footer class="footer">
+  © RansVelt ID - NSY
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const drawer = document.getElementById('drawer');
+const backdrop = document.getElementById('drawerBackdrop');
+const closeDrawer = document.getElementById('closeDrawer');
+
+function openMenu() {
+  drawer.classList.add('open');
+  backdrop.classList.add('show');
+  menuBtn.setAttribute('aria-expanded', 'true');
+}
+
+function hideMenu() {
+  drawer.classList.remove('open');
+  backdrop.classList.remove('show');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+menuBtn.addEventListener('click', openMenu);
+closeDrawer.addEventListener('click', hideMenu);
+backdrop.addEventListener('click', hideMenu);
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') hideMenu();
+});
+
+const navItems = document.querySelectorAll('.nav-item');
+const pages = document.querySelectorAll('.page');
+
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const target = item.dataset.page;
+
+    navItems.forEach(nav => nav.classList.remove('active'));
+    item.classList.add('active');
+
+    pages.forEach(page => page.classList.remove('active'));
+
+    const targetPage = document.getElementById('page-' + target);
+    if (targetPage) targetPage.classList.add('active');
+
+    hideMenu();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+</script>
+
 <script type="module">
 import { db, ref, onValue } from './config.js';
-const defaults={
- websites:[
- {title:'DOWNLOADER VIDEO TIKTOK',thumbnail:'https://cdn.imagetourls.com/image/1CCHRVWR.jpg',description:'Gratis\\nTanpa Iklan\\nTanpa Batas\\nTanpa Watermark',link:'https://dans-download.vercel.app'},
- {title:'OPEN CODE HTML',thumbnail:'https://cdn.imagetourls.com/image/19VJnOxa0.jpg',description:'Lihat Code HTML Website\\nLihat File Website\\nGratis (Iklan Saluran)\\nTanpa Batas',link:'https://code-view-by-ransvelt.vercel.app'}
- ],
- skills:[
- {title:'ANIMASI MINECRAFT',thumbnail:'https://cdn.imagetourls.com/image/69WkXjhs.jpg',description:'Membuat cerita animasi Minecraft secara otomatis.\\nMenyusun naskah dan dialog.\\nMembuat storyboard setiap adegan.\\nMembuat karakter dan ekspresi wajah.\\nMengatur gerakan karakter dan monster.\\nMembuat dunia dan lingkungan Minecraft 3D.\\nMengatur pergerakan kamera sinematik.\\nMengatur pencahayaan dan efek visual.\\nMenambahkan suara, musik, dan efek suara.\\nPemeriksaan dan evaluasi kualitas animasi.\\nMembuat video animasi menggunakan Remotion dan Three.js.\\nEkspor video kualitas 2K format YouTube Shorts (9:16).',link:'https://www.mediafire.com/file/j7l1845f6c36zwa/minecraft-skill-animasi-by-RansVelt.zip/file'},
- {title:'ANIMASI ROBLOX',thumbnail:'https://cdn.imagetourls.com/image/1f5CUuSxV.jpg',description:'Membuat animasi karakter Roblox 3D.\\nMembuat cerita dan naskah otomatis.\\nMembuat storyboard setiap adegan.\\nMembuat ekspresi wajah dan gerakan karakter.\\nMengatur kamera cinematic 3D.\\nMembuat map, bangunan, dan lingkungan Roblox.\\nMengatur pencahayaan dan efek visual.\\nMembuat voice-over dan dialog.\\nMenambahkan sound effect dan background music.\\nMengatur gerakan karakter agar lebih natural.\\nPreview dan pemeriksaan kualitas animasi.\\nRendering video MP4.\\nEkspor video vertikal 2K (1440×2560, 30 FPS).\\nEkspor subtitle SRT.',link:'https://www.mediafire.com/file/ax61cvz1wka9sez/skill-animasi-roblox_by_RansVelt.zip/file'}
- ]};
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function formatDescription(value){const lines=String(value??'').replace(/\\n/g,'\n').split(/\r?\n/).map(v=>v.trim()).filter(Boolean);return lines.length>1?`<ul class="desc-list">${lines.map(v=>`<li>${esc(v)}</li>`).join('')}</ul>`:`<p class="desc">${esc(lines[0]||'')}</p>`}
-function draw(type,items){const target=document.getElementById(type==='websites'?'websiteCards':'skillCards');const count=document.getElementById(type==='websites'?'websiteCount':'skillCount');count.textContent=`${items.length} ${type==='websites'?'proyek':'skill'}`;target.innerHTML=items.length?items.map(x=>`<article class="project-card"><img src="${esc(x.thumbnail)}" alt="${esc(x.title)}" loading="lazy" onerror="this.style.display='none'"><div class="card-body"><div class="card-top"><h3>${esc(x.title)}</h3><span class="pill">${type==='websites'?'Website':'Skill AI'}</span></div>${formatDescription(x.description)}<a class="open-link" href="${esc(x.link)}" target="_blank" rel="noopener"> ${type==='websites'?'OPEN WEBSITE':'DOWNLOAD'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></article>`).join(''):'<div class="empty">Belum ada item untuk ditampilkan.</div>'}
-draw('websites',defaults.websites);draw('skills',defaults.skills);
-if(db){onValue(ref(db,'portfolio'),snap=>{const d=snap.val();if(d){draw('websites',Array.isArray(d.websites)?d.websites:Object.values(d.websites||{}));draw('skills',Array.isArray(d.skills)?d.skills:Object.values(d.skills||{}));const dashboardThumb=d.dashboard?.thumbnail;if(dashboardThumb){const cover=document.querySelector('#page-dashboard .cover');if(cover)cover.src=dashboardThumb;}}});}
-const drawer=document.getElementById('drawer'),back=document.getElementById('backdrop');
-function close(){drawer.classList.remove('open');back.classList.remove('open')}
-document.getElementById('menuOpen').onclick=()=>{drawer.classList.add('open');back.classList.add('open')};document.getElementById('menuClose').onclick=close;back.onclick=close;
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav-item').forEach(a=>a.classList.toggle('active',a.dataset.page===name));close();window.scrollTo({top:0,behavior:'smooth'});}
-document.querySelectorAll('[data-page]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page)}));
+
+const websiteCards = document.getElementById('websiteCards');
+const skillCards = document.getElementById('skillCards');
+const websiteCount = document.getElementById('websiteCount');
+const skillCount = document.getElementById('skillCount');
+const cover = document.querySelector('.cover');
+const coverPlaceholder = document.getElementById('coverPlaceholder');
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char]);
+}
+
+function safeURL(value) {
+  if (typeof value !== 'string') return '';
+  try {
+    const url = new URL(value);
+    if (url.protocol === 'https:' || url.protocol === 'http:') {
+      return url.href;
+    }
+  } catch (_) {}
+  return '';
+}
+
+function normalizeItems(data) {
+  if (!data) return [];
+  if (Array.isArray(data)) return data.filter(Boolean);
+  if (typeof data === 'object') {
+    return Object.keys(data)
+      .sort((a, b) => {
+        const na = Number(a);
+        const nb = Number(b);
+        if (Number.isFinite(na) && Number.isFinite(nb)) return na - nb;
+        return a.localeCompare(b);
+      })
+      .map(key => data[key])
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function emptyState(title, description) {
+  return `
+    <div class="empty">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <path d="M8 12h8M12 8v8"/>
+      </svg>
+      <strong>${escapeHTML(title)}</strong>
+      ${escapeHTML(description)}
+    </div>
+  `;
+}
+
+function renderCards(container, data, type) {
+  const items = normalizeItems(data);
+
+  if (type === 'website') {
+    websiteCount.textContent = `${items.length} Projects`;
+  } else {
+    skillCount.textContent = `${items.length} Skills`;
+  }
+
+  if (!items.length) {
+    container.innerHTML = emptyState(
+      type === 'website' ? 'Belum ada website' : 'Belum ada AI Skills',
+      'Konten akan ditampilkan setelah ditambahkan melalui Firebase.'
+    );
+    return;
+  }
+
+  container.innerHTML = items.map(item => {
+    const title = escapeHTML(item.title || item.name || 'Tanpa Judul');
+
+    const description = escapeHTML(item.description || '')
+      .replace(/•/g, '<span class="bullet">•</span>');
+
+    const thumbnail = safeURL(item.thumbnail || item.image || '');
+    const url = safeURL(item.url || item.link || '');
+
+    const imageHTML = thumbnail
+      ? `
+        <img
+          class="project-image"
+          src="${escapeHTML(thumbnail)}"
+          alt="${title}"
+          loading="lazy"
+        >
+      `
+      : `<div class="project-image"></div>`;
+
+    const linkHTML = url
+      ? `
+        <a
+          class="project-link"
+          href="${escapeHTML(url)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buka ${type === 'website' ? 'Website' : 'Skill'}
+
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M7 17 17 7M7 7h10v10"/>
+          </svg>
+        </a>
+      `
+      : '';
+
+    return `
+      <article class="project-card">
+
+        ${imageHTML}
+
+        <div class="project-content">
+          <h3>${title}</h3>
+
+          <p>${description}</p>
+
+          ${linkHTML}
+        </div>
+
+      </article>
+    `;
+  }).join('');
+}
+
+function showDatabaseError() {
+  websiteCards.innerHTML = emptyState(
+    'Gagal memuat website',
+    'Periksa koneksi internet dan konfigurasi Firebase.'
+  );
+
+  skillCards.innerHTML = emptyState(
+    'Gagal memuat AI Skills',
+    'Periksa koneksi internet dan konfigurasi Firebase.'
+  );
+}
+
+try {
+  onValue(ref(db, 'portfolio'), snapshot => {
+    const data = snapshot.val() || {};
+
+    renderCards(websiteCards, data.websites, 'website');
+    renderCards(skillCards, data.skills, 'skill');
+
+    const dashboardThumbnail = safeURL(data.dashboard?.thumbnail || '');
+
+    if (dashboardThumbnail) {
+      cover.src = dashboardThumbnail;
+      cover.hidden = false;
+      coverPlaceholder.style.display = 'none';
+
+      cover.onerror = () => {
+        cover.hidden = true;
+        coverPlaceholder.style.display = 'block';
+      };
+    } else {
+      cover.removeAttribute('src');
+      cover.hidden = true;
+      coverPlaceholder.style.display = 'block';
+    }
+  }, error => {
+    console.error('Firebase read error:', error);
+    showDatabaseError();
+  });
+} catch (error) {
+  console.error('Firebase initialization error:', error);
+  showDatabaseError();
+}
 </script>
-</body></html>
+
+<style>
+.cover-placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.9), transparent 30%),
+    linear-gradient(135deg,#d7eaff,#eff6ff 55%,#dcecff);
+}
+
+.cover-wrap {
+  position: relative;
+}
+</style>
+
+</body>
+</html>
