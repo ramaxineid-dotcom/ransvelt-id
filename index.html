@@ -351,6 +351,88 @@ a {
   white-space: nowrap;
 }
 
+
+/* LIQUID GLASS SEARCH — WEBSITE & AI SKILLS */
+.catalog-search {
+  position: relative;
+  width: 100%;
+  margin: -7px 0 24px;
+  isolation: isolate;
+  border-radius: 19px;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), filter .28s;
+}
+.catalog-search::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(87,158,255,.0), rgba(87,158,255,.42), rgba(168,128,255,.34), rgba(87,158,255,.0));
+  background-size: 220% 100%;
+  opacity: 0;
+  filter: blur(9px);
+  z-index: -1;
+  transition: opacity .3s;
+}
+.catalog-search:focus-within { transform: none; }
+.catalog-search:focus-within::before { opacity: .9; animation: searchAura 3s linear infinite; }
+.catalog-search input {
+  width: 100%;
+  height: 54px;
+  padding: 0 18px 0 52px;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 18px;
+  outline: none;
+  color: #263b56;
+  caret-color: #397ed0;
+  font: 500 14px 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, rgba(255,255,255,.84), rgba(238,246,255,.58));
+  box-shadow: 0 8px 28px rgba(68,112,166,.09), inset 0 1px 0 rgba(255,255,255,.96);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  transition: border-color .3s, box-shadow .3s, background .3s;
+}
+.catalog-search input::placeholder { color: #8294aa; transition: opacity .2s, transform .2s; }
+.catalog-search input:focus {
+  border-color: rgba(74,137,213,.62);
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 0 0 4px rgba(74,137,213,.10), 0 13px 34px rgba(68,112,166,.16), inset 0 1px 0 #fff;
+}
+.catalog-search input:focus::placeholder { opacity: .65; transform: translateX(3px); }
+.catalog-search svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%);
+  color: #527ba8 !important;
+  stroke: #527ba8 !important;
+  stroke-width: 2.2;
+  pointer-events: none;
+  z-index: 2;
+  transition: color .25s, stroke .25s, transform .35s cubic-bezier(.2,.8,.2,1), filter .25s;
+}
+.catalog-search:focus-within svg {
+  color: #2877d2 !important;
+  stroke: #2877d2 !important;
+  transform: translate(3px, -50%);
+  filter: drop-shadow(0 0 5px rgba(40,119,210,.3));
+}
+.catalog-search:focus-within svg { filter: drop-shadow(0 2px 5px rgba(40,119,210,.22)); }
+.cards .project-card { animation: searchCardIn .38s both cubic-bezier(.22,.7,.25,1); }
+.cards .project-card:nth-child(2n) { animation-delay: .035s; }
+.cards .project-card:nth-child(3n) { animation-delay: .07s; }
+.cards .project-card:nth-child(4n) { animation-delay: .105s; }
+@keyframes searchAura { to { background-position: 220% 0; } }
+@keyframes searchCardIn { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .catalog-search, .catalog-search::before, .catalog-search svg, .cards .project-card { animation: none !important; transition: none !important; }
+}
+@media(max-width:700px) {
+  .catalog-search { margin: -5px 0 19px; }
+  .catalog-search input { height: 51px; border-radius: 16px; }
+}
+
 .cards {
   display: grid;
   grid-template-columns: repeat(2,minmax(0,1fr));
@@ -775,6 +857,11 @@ a {
       <span class="count" id="websiteCount">0 Projects</span>
     </div>
 
+    <div class="catalog-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="websiteSearch" type="search" placeholder="Cari website..." autocomplete="off" aria-label="Cari website">
+    </div>
+
     <div class="cards" id="websiteCards">
       <div class="loading">Memuat website...</div>
     </div>
@@ -788,6 +875,11 @@ a {
         <p>Kumpulan skill dan tools AI yang saya kembangkan.</p>
       </div>
       <span class="count" id="skillCount">0 Skills</span>
+    </div>
+
+    <div class="catalog-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="skillSearch" type="search" placeholder="Cari AI Skills..." autocomplete="off" aria-label="Cari AI Skills">
     </div>
 
     <div class="cards" id="skillCards">
@@ -926,6 +1018,11 @@ const websiteCards = document.getElementById('websiteCards');
 const skillCards = document.getElementById('skillCards');
 const websiteCount = document.getElementById('websiteCount');
 const skillCount = document.getElementById('skillCount');
+const websiteSearch = document.getElementById('websiteSearch');
+const skillSearch = document.getElementById('skillSearch');
+
+websiteSearch.addEventListener('input', () => filterCards('website'));
+skillSearch.addEventListener('input', () => filterCards('skill'));
 const cover = document.querySelector('.cover');
 const coverPlaceholder = document.getElementById('coverPlaceholder');
 
@@ -981,20 +1078,24 @@ function emptyState(title, description) {
   `;
 }
 
-function renderCards(container, data, type) {
-  const items = normalizeItems(data);
+let websiteItems = [];
+let skillItems = [];
 
-  if (type === 'website') {
-    websiteCount.textContent = `${items.length} Projects`;
-  } else {
-    skillCount.textContent = `${items.length} Skills`;
-  }
+function drawCards(container, items, type, total) {
+  const count = type === 'website' ? websiteCount : skillCount;
+  const unit = type === 'website' ? 'Projects' : 'Skills';
+  count.textContent = items.length === total
+    ? `${total} ${unit}`
+    : `${items.length}/${total} ${unit}`;
 
   if (!items.length) {
-    container.innerHTML = emptyState(
-      type === 'website' ? 'Belum ada website' : 'Belum ada AI Skills',
-      'Konten akan ditampilkan setelah ditambahkan melalui Firebase.'
-    );
+    const query = (type === 'website' ? websiteSearch : skillSearch).value.trim();
+    container.innerHTML = query
+      ? emptyState('Tidak ditemukan', `Tidak ada ${type === 'website' ? 'website' : 'AI Skills'} yang cocok dengan "${query}".`)
+      : emptyState(
+          type === 'website' ? 'Belum ada website' : 'Belum ada AI Skills',
+          'Konten akan ditampilkan setelah ditambahkan melalui Firebase.'
+        );
     return;
   }
 
@@ -1044,20 +1145,35 @@ function renderCards(container, data, type) {
 
     return `
       <article class="project-card">
-
         ${imageHTML}
-
         <div class="project-content">
           <h3>${title}</h3>
-
           <p>${description}</p>
-
           ${linkHTML}
         </div>
-
       </article>
     `;
   }).join('');
+}
+
+function renderCards(container, data, type) {
+  const items = normalizeItems(data);
+  if (type === 'website') websiteItems = items;
+  else skillItems = items;
+  filterCards(type);
+}
+
+function filterCards(type) {
+  const isWebsite = type === 'website';
+  const items = isWebsite ? websiteItems : skillItems;
+  const query = (isWebsite ? websiteSearch : skillSearch).value.trim().toLocaleLowerCase('id');
+  // Search hanya berdasarkan nama/judul website atau AI Skill.
+  // Deskripsi dan URL/link sengaja tidak ikut dicari.
+  const filtered = !query ? items : items.filter(item => {
+    const searchable = String(item.title || item.name || '').toLocaleLowerCase('id');
+    return searchable.includes(query);
+  });
+  drawCards(isWebsite ? websiteCards : skillCards, filtered, type, items.length);
 }
 
 function showDatabaseError() {
