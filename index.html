@@ -757,7 +757,7 @@ a {
 <header class="topbar">
   <a class="brand" href="#" aria-label="RansVelt ID">
     <img src="https://cdn.imagetourls.com/image/VFggYWSS.png" alt="RansVelt Logo">
-    <span>RansVelt ID</span>
+    <span class="brand-typewriter" id="brandTypewriter">RansVelt ID</span>
   </a>
 
   <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">
@@ -824,7 +824,7 @@ a {
 
       <div class="cover-wrap">
         <img class="cover" src="" alt="Dashboard Thumbnail" hidden>
-        <div class="cover-placeholder" id="coverPlaceholder"></div>
+        <div class="cover-placeholder shimmer-block" id="coverPlaceholder" aria-hidden="true"></div>
       </div>
 
       <div class="intro">
@@ -863,7 +863,24 @@ a {
     </div>
 
     <div class="cards" id="websiteCards">
-      <div class="loading">Memuat website...</div>
+      <article class="project-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-image"></div>
+        <div class="project-content">
+          <div class="skeleton-block skeleton-line skeleton-title"></div>
+          <div class="skeleton-block skeleton-line"></div>
+          <div class="skeleton-block skeleton-line skeleton-short"></div>
+          <div class="skeleton-block skeleton-button"></div>
+        </div>
+      </article>
+      <article class="project-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-image"></div>
+        <div class="project-content">
+          <div class="skeleton-block skeleton-line skeleton-title"></div>
+          <div class="skeleton-block skeleton-line"></div>
+          <div class="skeleton-block skeleton-line skeleton-short"></div>
+          <div class="skeleton-block skeleton-button"></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -883,7 +900,24 @@ a {
     </div>
 
     <div class="cards" id="skillCards">
-      <div class="loading">Memuat AI Skills...</div>
+      <article class="project-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-image"></div>
+        <div class="project-content">
+          <div class="skeleton-block skeleton-line skeleton-title"></div>
+          <div class="skeleton-block skeleton-line"></div>
+          <div class="skeleton-block skeleton-line skeleton-short"></div>
+          <div class="skeleton-block skeleton-button"></div>
+        </div>
+      </article>
+      <article class="project-card skeleton-card" aria-hidden="true">
+        <div class="skeleton-block skeleton-image"></div>
+        <div class="project-content">
+          <div class="skeleton-block skeleton-line skeleton-title"></div>
+          <div class="skeleton-block skeleton-line"></div>
+          <div class="skeleton-block skeleton-line skeleton-short"></div>
+          <div class="skeleton-block skeleton-button"></div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1006,9 +1040,53 @@ navItems.forEach(item => {
     if (targetPage) targetPage.classList.add('active');
 
     hideMenu();
+    document.body.classList.toggle('dashboard-lock', target === 'dashboard');
+    hideMenu();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (target === 'dashboard') runWelcomeScramble();
   });
 });
+
+// Typewriter effect for the header brand
+const brandTypewriter = document.getElementById('brandTypewriter');
+if (brandTypewriter) {
+  const brandText = 'RansVelt ID';
+  let typeIndex = 0;
+  brandTypewriter.textContent = '';
+  const typeTimer = setInterval(() => {
+    typeIndex++;
+    brandTypewriter.textContent = brandText.slice(0, typeIndex);
+    if (typeIndex >= brandText.length) clearInterval(typeTimer);
+  }, 190);
+}
+
+// Scramble reveal for the dashboard greeting
+const welcomeHeading = document.querySelector('.welcome');
+function runWelcomeScramble() {
+  if (!welcomeHeading || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const finalText = 'Halo, saya RansVelt.';
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&';
+  let frame = 0;
+  const totalFrames = 42;
+  welcomeHeading.classList.add('scrambling');
+  const timer = setInterval(() => {
+    const progress = frame / totalFrames;
+    const revealed = Math.floor(progress * finalText.length);
+    welcomeHeading.textContent = finalText.split('').map((char, index) => {
+      if (char === ' ' || char === ',' || char === '.') return char;
+      if (index < revealed) return char;
+      return chars[Math.floor(Math.random() * chars.length)];
+    }).join('');
+    frame++;
+    if (frame > totalFrames) {
+      clearInterval(timer);
+      welcomeHeading.textContent = finalText;
+      welcomeHeading.classList.remove('scrambling');
+    }
+  }, 85);
+}
+document.body.classList.add('dashboard-lock');
+runWelcomeScramble();
 </script>
 
 <script type="module">
@@ -1108,16 +1186,21 @@ function drawCards(container, items, type, total) {
     const thumbnail = safeURL(item.thumbnail || item.image || '');
     const url = safeURL(item.url || item.link || '');
 
-    const imageHTML = thumbnail
-      ? `
-        <img
-          class="project-image"
-          src="${escapeHTML(thumbnail)}"
-          alt="${title}"
-          loading="lazy"
-        >
-      `
-      : `<div class="project-image"></div>`;
+    const imageHTML = `
+      <div class="project-media">
+        <div class="media-skeleton shimmer-block" aria-hidden="true"></div>
+        ${thumbnail ? `
+          <img
+            class="project-image"
+            src="${escapeHTML(thumbnail)}"
+            alt="${title}"
+            loading="lazy"
+            onload="this.classList.add('is-loaded'); this.previousElementSibling.classList.add('is-hidden')"
+            onerror="this.classList.add('is-failed'); this.previousElementSibling.classList.add('is-hidden')"
+          >
+        ` : '<div class="project-image image-empty"></div>'}
+      </div>
+    `;
 
     const linkHTML = url
       ? `
@@ -1198,14 +1281,19 @@ try {
     const dashboardThumbnail = safeURL(data.dashboard?.thumbnail || '');
 
     if (dashboardThumbnail) {
-      cover.src = dashboardThumbnail;
+      cover.classList.remove('is-loaded');
       cover.hidden = false;
-      coverPlaceholder.style.display = 'none';
-
+      coverPlaceholder.style.display = 'block';
+      cover.onload = () => {
+        cover.classList.add('is-loaded');
+        coverPlaceholder.style.display = 'none';
+      };
       cover.onerror = () => {
+        cover.classList.remove('is-loaded');
         cover.hidden = true;
         coverPlaceholder.style.display = 'block';
       };
+      cover.src = dashboardThumbnail;
     } else {
       cover.removeAttribute('src');
       cover.hidden = true;
@@ -1233,6 +1321,199 @@ try {
 .cover-wrap {
   position: relative;
 }
+</style>
+
+
+<style>
+/* SKELETON SHIMMER — konten yang dimuat dari Firebase/config.js */
+.shimmer-block,
+.skeleton-block {
+  position: relative;
+  overflow: hidden;
+  background: #e6eef8;
+  isolation: isolate;
+}
+.shimmer-block::after,
+.skeleton-block::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.72) 48%, transparent 100%);
+  animation: skeletonShimmer 1.35s ease-in-out infinite;
+}
+@keyframes skeletonShimmer {
+  100% { transform: translateX(100%); }
+}
+.cover-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #e5eef9;
+}
+.cover {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.cover.is-loaded { opacity: 1; }
+.cards .skeleton-card {
+  pointer-events: none;
+  transform: none !important;
+}
+.skeleton-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+.skeleton-line {
+  height: 12px;
+  width: 78%;
+  border-radius: 7px;
+  margin-bottom: 12px;
+}
+.skeleton-title {
+  width: 52%;
+  height: 17px;
+  margin-bottom: 18px;
+}
+.skeleton-short { width: 43%; }
+.skeleton-button {
+  width: 112px;
+  height: 35px;
+  border-radius: 11px;
+  margin-top: 20px;
+}
+.project-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e6eef8;
+}
+.project-media .media-skeleton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transition: opacity .25s ease;
+}
+.project-media .media-skeleton.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.project-media .project-image {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.project-media .project-image.is-loaded { opacity: 1; }
+.project-media .project-image.is-failed { display: none; }
+.project-media .image-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-block::after, .skeleton-block::after { animation: none; }
+  .cover, .project-media .project-image { transition: none; }
+}
+
+
+/* DASHBOARD MOTION + ONE-SCREEN LAYOUT */
+.brand-typewriter {
+  display: inline-block;
+  min-width: 8.8ch;
+  white-space: nowrap;
+}
+.brand-typewriter::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .9em;
+  margin-left: 3px;
+  vertical-align: -1px;
+  background: currentColor;
+  animation: typeCaret .8s steps(1) infinite;
+}
+@keyframes typeCaret { 50% { opacity: 0; } }
+
+.cover-wrap {
+  position: relative;
+  transform: perspective(1100px) rotateX(2.5deg) rotateY(-1.2deg) translateZ(0);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 26px 48px rgba(29,76,137,.20),
+    0 12px 0 -5px rgba(76,139,218,.15),
+    0 19px 0 -9px rgba(39,100,178,.12),
+    0 0 0 1px rgba(255,255,255,.9);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+}
+.cover-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(135deg,rgba(255,255,255,.28),transparent 34%,transparent 72%,rgba(22,84,160,.13));
+}
+.cover-wrap:hover {
+  transform: perspective(1100px) rotateX(0) rotateY(0) translateY(-5px) scale(1.006);
+  box-shadow: 0 34px 58px rgba(29,76,137,.25), 0 0 0 1px rgba(255,255,255,.95);
+}
+.welcome {
+  min-height: 1.25em;
+}
+.welcome.scrambling {
+  text-shadow: 0 0 18px rgba(40,120,232,.18);
+}
+body.dashboard-lock {
+  overflow: hidden;
+}
+body.dashboard-lock .page#page-dashboard.active {
+  height: calc(100dvh - 76px);
+  min-height: 0;
+  overflow: hidden;
+  padding-top: clamp(12px, 2.5vh, 25px);
+  padding-bottom: 12px;
+}
+body.dashboard-lock .page#page-dashboard .cover-wrap {
+  height: clamp(125px, 27vh, 260px);
+  margin-bottom: clamp(15px, 3vh, 28px);
+}
+body.dashboard-lock .page#page-dashboard .welcome {
+  font-size: clamp(23px, 4.2vw, 36px);
+  margin-bottom: clamp(7px, 1.5vh, 13px);
+}
+body.dashboard-lock .page#page-dashboard .intro p {
+  font-size: clamp(11px, 1.65vh, 14px);
+  line-height: 1.5;
+  margin-bottom: clamp(5px, 1vh, 10px);
+}
+body.dashboard-lock .page#page-dashboard .tagline {
+  margin-top: clamp(5px, 1vh, 12px);
+  padding: 8px 13px;
+}
+body.dashboard-lock .footer { display: none; }
+
+@media (max-height: 650px) {
+  body.dashboard-lock .page#page-dashboard .cover-wrap {
+    height: 21vh;
+    margin-bottom: 12px;
+  }
+  body.dashboard-lock .page#page-dashboard .intro p { line-height: 1.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-typewriter::after { animation: none; }
+  .cover-wrap { transform: none; transition: none; }
+}
+
 </style>
 
 </body>
